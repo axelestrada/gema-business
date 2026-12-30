@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "lint":"biome lint src --files-ignore-unknown=true",
-    "bindings":"cargo test --manifest-path src-tauri/Cargo.toml --lib export_bindings",
-    "typecheck":"tsc --noEmit",
+    "lint": "biome lint src admin/src server/src server/test --files-ignore-unknown=true",
+    "bindings": "cargo test --manifest-path src-tauri/Cargo.toml --lib export_bindings",
+    "typecheck": "tsc --noEmit",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
@@ -44,4 +44,3 @@
     "vite": "^8.0.16"
   }
 }
-
