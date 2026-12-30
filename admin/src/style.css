@@ -1,0 +1,162 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: #f5f6fa;
+	color: #1c2435;
+	font: 15px / 1.55 system-ui;
+}
+main {
+	max-width: 1160px;
+	margin: auto;
+	padding: 32px 4%;
+}
+header,
+nav,
+footer,
+.row,
+form,
+.metrics {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+header,
+footer,
+.row {
+	justify-content: space-between;
+}
+header strong {
+	margin-right: auto;
+	font-size: 19px;
+}
+section {
+	background: white;
+	border: 1px solid #e3e6ef;
+	border-radius: 15px;
+	padding: 22px;
+}
+small {
+	display: block;
+	color: #60697c;
+	font-size: 13px;
+}
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	margin-top: 8px;
+}
+h3 {
+	margin-top: 32px;
+}
+button,
+input,
+select {
+	border-radius: 8px;
+	padding: 10px 14px;
+	font: inherit;
+	border: 1px solid #dce1ed;
+	color: inherit;
+	background: white;
+}
+button {
+	cursor: pointer;
+	color: white;
+	background: #3f48ae;
+	border: 0;
+	font-weight: 550;
+}
+:where(button):disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+:where(button):hover {
+	filter: brightness(0.95);
+}
+button:where(.secondary),
+:where(nav) button:where([aria-pressed="false"]) {
+	color: #30396b;
+	background: #e9ebf5;
+}
+button.row {
+	border-radius: 0;
+	border-bottom: 1px solid #eef0f6;
+	padding: 14px 6px;
+	width: 100%;
+	text-align: left;
+	color: inherit;
+	background: white;
+	overflow-wrap: anywhere;
+}
+.row[aria-pressed="true"] {
+	background: #eef0ff;
+	color: #353f96;
+}
+.metrics section {
+	flex: 1;
+	min-width: 140px;
+}
+.metrics strong {
+	font-size: 30px;
+}
+.metrics,
+form,
+nav,
+footer {
+	margin: 22px 0;
+}
+fieldset {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+}
+.split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	align-items: start;
+}
+.split section {
+	min-width: 0;
+}
+.login section {
+	padding: 40px;
+}
+.split section:only-child {
+	grid-column: 1 / -1;
+}
+.detail form {
+	display: grid;
+}
+label {
+	display: grid;
+	gap: 4px;
+}
+p {
+	overflow-wrap: anywhere;
+}
+[role="alert"] {
+	color: #a01d36;
+}
+.login {
+	min-height: 90vh;
+	display: grid;
+	place-items: center;
+}
+
+@media (max-width: 780px) {
+	.split {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+	.split section {
+		width: 100%;
+	}
+	main {
+		padding: 20px 12px;
+	}
+}

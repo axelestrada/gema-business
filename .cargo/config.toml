@@ -1,0 +1,4 @@
+[env]
+LIBCLANG_PATH = { value = "C:/Program Files/LLVM/bin", force = true }
+
+BINDGEN_EXTRA_CLANG_ARGS_x86_64_pc_windows_msvc = { value = '-resource-dir="C:/Program Files/LLVM/lib/clang/23" -isystem "C:/Program Files/LLVM/lib/clang/23/include"', force = true }

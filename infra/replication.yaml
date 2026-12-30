@@ -1,0 +1,10 @@
+# Configuración de Sync Streams del servicio PowerSync.
+config:
+  edition: 3
+streams:
+  categories:
+    auto_subscribe: true
+    query: |
+      SELECT id, business_id, name, description, is_active, deleted, created_at, updated_at
+      FROM categories
+      WHERE business_id = auth.parameter('business_id') AND deleted = 0
