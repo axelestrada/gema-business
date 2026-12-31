@@ -82,23 +82,20 @@ if (-not (Test-Path "$clangInclude\stdarg.h"))
 
 Write-Host "[OK] stdarg.h encontrado" -ForegroundColor Green
 
-# 5. Detectar libclang.dll
+# 5. Detectar libclang.dll (Nativo de Windows)
 $libclangCandidates = @(
-    "$llvm\bin"
-    "$llvm\lib"
-    $env:LIBCLANG_PATH
     "$env:ProgramFiles\LLVM\bin"
+    "${env:ProgramFiles(x86)}\LLVM\bin"
+    "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\Llvm\x64\bin"
+    "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Tools\Llvm\x64\bin"
 )
 
 $libclang = $libclangCandidates |
-    Where-Object {
-        $_ -and (Test-Path "$_\libclang.dll")
-    } |
+    Where-Object { $_ -and (Test-Path "$_\libclang.dll") } |
     Select-Object -First 1
 
-if (-not $libclang)
-{
-    throw "libclang.dll no encontrado. Instala LLVM."
+if (-not $libclang) {
+    throw "libclang.dll de Windows no encontrado. Instala LLVM con: winget install LLVM.LLVM"
 }
 
 Set-DevEnv "LIBCLANG_PATH" $libclang
